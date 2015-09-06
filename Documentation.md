@@ -8,9 +8,9 @@ JsonSimpleStorage, as name suggests, is a simple solution for storing data using
 
 We simply start by including JSONSimpleStorage in our project.
 
-`require 'src\jagusiak\JSONStorage.php';`
+`require 'src\jagusiak\JSONSimpleStorage\JSONSimpleStorage.php';`
 
-In next step we crate class for out storage, ie: DriversStorage
+In next step we create class for out storage, ie: DriversStorage
 
 `class DriverStorage extends JSONSimpleStorage {}`
 
@@ -21,6 +21,23 @@ If we want to define where files should be stored, we can add following constant
 **NOTE**: directory must end with '/'
 
 Data will be stored in file named DriverStorage.json in location we introduced in previous step. If we not set STORE_DIR, data will be stored in location of JSONStorage.php file. 
+
+### Getting started with composer
+
+Install composer and run command:
+
+`php composer.phar install`
+
+Then, you can use following code to init project:
+
+`require __DIR__ . '/vendor/autoload.php';`
+
+`use \Jagusiak\JSONSimpleStorage;`
+
+Then create storage using given code:
+
+`class TestStorage extends JSONSimpleStorage\JSONSimpleStorage {}`
+
 
 ### Store data
 
