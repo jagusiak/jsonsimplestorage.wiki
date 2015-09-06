@@ -158,4 +158,5 @@ Setting second argument as a true, will trigger cascade delete of records. If re
 _Example:_
 
 `$driverStorage->delete('nico', true); // will remove 'bmw' and 'cayman' records from $carStorage`
-`$carStorage->delete('bmw', true); // will not remove 'nico' records from $driverStorage
+
+`$carStorage->delete('bmw', true); // will not remove 'nico' records from $driverStorage`
