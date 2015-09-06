@@ -123,5 +123,16 @@ For our example we can define relations in two ways:
 
 `$carStorage->hasOne('astra', $driverStorage, 'roman');`
 
-**NOTE:** No matter which approach will be used (1 or 2) - result will be the same.
+**Note:** No matter which approach will be used (1 or 2) - result will be the same.
 
+## Load related records
+
+Let's go back to method `getById($id, $cascade = true)`. 
+
+When second argument is passed, method will return data merged with other records which are in hasOne relation.
+
+_Example:_
+
+`$data = $carStorage->getById('bmw5', true); // $data = ['model' => 'BMW i5', 'name' => 'Nico']`
+
+**Note:** If fields have the same name, values from parent ($carStorage) will be taken.
