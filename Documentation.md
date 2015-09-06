@@ -109,13 +109,13 @@ We would like to set relation where driver have cars. It can be done in two ways
 
 For our example we can define relations in two ways:
 
-1.
+1. using `hasMany`
  
 `$driverStorage->hasMany('nico', $carStorage , ['bmw5', 'cayman']);`
 
 `$driverStorage->hasMany('roman', $carStorage , ['astra']);`
 
-2.
+2. using `hasOne`
 
 `$carStorage->hasOne('bmw5', $driverStorage, 'nico');`
 
@@ -124,5 +124,4 @@ For our example we can define relations in two ways:
 `$carStorage->hasOne('astra', $driverStorage, 'roman');`
 
 **NOTE:** No matter which approach will be used (1 or 2) - result will be the same.
-
 
