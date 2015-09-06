@@ -34,7 +34,13 @@ Second argument is optional - it determines id of single entry. In case above, e
 
 `$intId = $driverStorage->set(['name' => 'Nico']);`
 
-*NOTE*: mixing two given approaches is possible, but may create data damages in future, for instance:
+**NOTE:** mixing two given approaches is possible, but may create data damages in future, for instance:
+
 `$intId = $driverStorage->set(['name' => 'Nico'], 0);`
-`$intId = $driverStorage->set(['name' => 'Nico']); // will override`
+
+`$intId = $driverStorage->set(['name' => 'Nico']); // will override previous one`
+
 Be careful using that feature.
+
+To store data on disk, there is a need to invoke save on JSONSimpleStorage object:
+`$driverStorage->save();`
