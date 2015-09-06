@@ -21,3 +21,10 @@ If we want to define where files should be stored, we can add following constant
 **NOTE**: directory must end with '/'
 
 Data will be stored in file named DriverStorage.json in location we introduced in previous step. If we not set STORE_DIR, data will be stored in location of JSONStorage.php file. 
+
+### Store data
+
+Let's put some driver name in storage:
+
+`    $driverStorage = DriverStorage->getInstance(); `
+    `$driverStorage->set(['name' => 'nico'], 'nico');`
