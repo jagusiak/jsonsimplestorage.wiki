@@ -12,6 +12,6 @@ We simply start by including JSONSimpleStorage in our project.
 
 In next step we crate class for out storage, ie: DriversStorage
 
-`class DriverStorage extends JSONSimpleStorage {
+`class DriverStorage extends JSONSimpleStorage {`
 
-}`
+`}`
