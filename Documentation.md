@@ -27,4 +27,5 @@ Data will be stored in file named DriverStorage.json in location we introduced i
 Let's put some driver name in storage:
 
 `    $driverStorage = DriverStorage->getInstance(); `
-    `$driverStorage->set(['name' => 'nico'], 'nico');`
+
+`    $driverStorage->set(['name' => 'nico'], 'nico');`
