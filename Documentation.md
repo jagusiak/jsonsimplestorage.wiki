@@ -100,3 +100,7 @@ Let's assume that we have a simple relation in our data - drivers have cars, the
 `$carStorage ->set(['model' => 'Porsche Cayman'], 'cayman');`
 
 `$carStorage ->set(['model' => 'Opel Astra'], 'astra');`
+
+We would like to set relation where driver have cars. It can be done in two ways using functions:
+* `hasOne($id, \JSONStorage $foreignStorage, $foreignId)` tells that data record identified by $id has exactly one record identified by $foreignId from storage foreignStorage - in our example, car would have one driver,
+*  `hasMany($id, \JSONStorage $foreignStorage, $foreignIds)` tells that data record identified by $id has many record identified by $foreignIds (array) from storage foreignStorage - in our example, driver would have many cars
