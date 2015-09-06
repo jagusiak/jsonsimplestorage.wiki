@@ -65,4 +65,13 @@ Examples:
 
 `$driver = $driverStorage->getById('roman'); // $driver =['name' => 'Roman', 'owner' => true]`
 
+### Delete
 
+To delete data please use:
+
+`delete($id, $cascade = false)` where $id identifies record to delete, $cascade will be explained in further part
+
+Example:
+
+`$driverStorage->delete('roman');
+ 
