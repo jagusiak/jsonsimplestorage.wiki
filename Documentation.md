@@ -75,5 +75,28 @@ where $id identifies record to delete, $cascade will be explained in further par
 
 _Example:_
 
-`$driverStorage->delete('roman');
+`$driverStorage->delete('roman');`
+
+## Setting relations
+
+JSONSimpleStorage allows to define relations between stored records in dynamic way (it doesn't demand to define them before first data insert).
+
+Let's assume that we have a simple relation in our data - drivers have cars, they can have more than one. These example shows how content is built:
+
+`class DriverStorage extends JSONSimpleStorage {}`
+
+`class CarStorage extends JSONSimpleStorage {}`
  
+`$driverStorage =  DriverStorage->getInstance();`
+
+`$carStorage =  CarStorage->getInstance();`
+
+`$driverStorage ->set(['name' => 'Nico'], 'nico');`
+
+`$driverStorage ->set(['name' => 'Roman'], 'roman');`
+
+`$carStorage ->set(['model' => 'BMW i5'], 'bmw5');`
+
+`$carStorage ->set(['model' => 'Porsche Cayman'], 'cayman');`
+
+`$carStorage ->set(['model' => 'Opel Astra'], 'astra');`
