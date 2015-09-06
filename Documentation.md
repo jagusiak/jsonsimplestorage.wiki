@@ -127,12 +127,23 @@ For our example we can define relations in two ways:
 
 ## Load related records
 
-Let's go back to method `getById($id, $cascade = true)`. 
+Let's go back to methods:
 
-When second argument is passed, method will return data merged with other records which are in hasOne relation.
+* `getById($id, $cascade = true)`
+
+when second argument is passed, method will return data merged with other records which are in hasOne relation.
 
 _Example:_
 
 `$data = $carStorage->getById('bmw5', true); // $data = ['model' => 'BMW i5', 'name' => 'Nico']`
 
 **Note:** If fields have the same name, values from parent ($carStorage) will be taken.
+
+* `getAllWhichHasOne($foreignId, \JSONStorage $foreignStorage, $cascade = false)`
+
+it return all records which have relation hasOne set to record identified by $foreignId in foreignStorage (cascade works in the same way as in the method before)
+
+_Example:_
+
+`$data = $driverStorage->getById('bmw5', true); // $data = ['model' => 'BMW i5', 'name' => 'Nico']`
+
