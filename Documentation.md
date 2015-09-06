@@ -12,14 +12,11 @@ We simply start by including JSONSimpleStorage in our project.
 
 In next step we crate class for out storage, ie: DriversStorage
 
-`class DriverStorage extends JSONSimpleStorage {`
-`}`
+`class DriverStorage extends JSONSimpleStorage {}`
 
 If we want to define where files should be stored, we can add following constant:
 
-`class DriverStorage extends JSONSimpleStorage {`
-`    const STORE_DIR = '/tmp/json_storage/';`
-`}`
+`class DriverStorage extends JSONSimpleStorage { const STORE_DIR = '/tmp/json_storage/'; }`
 
 **NOTE**: directory must end with '/'
 
