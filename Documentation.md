@@ -26,6 +26,15 @@ Data will be stored in file named DriverStorage.json in location we introduced i
 
 Let's put some driver name in storage:
 
-`    $driverStorage = DriverStorage->getInstance(); `
+`$driverStorage = DriverStorage->getInstance(); `
 
-`    $driverStorage->set(['name' => 'nico'], 'nico');`
+`$driverStorage->set(['name' => 'Nico'], 'nico');`
+
+Second argument is optional - it determines id of single entry. In case above, entry will be identified by string value 'nico'. If we don't pass this argument, storage will auto assign next integer number starting from 0:
+
+`$intId = $driverStorage->set(['name' => 'Nico']);`
+
+*NOTE*: mixing two given approaches is possible, but may create data damages in future, for instance:
+`$intId = $driverStorage->set(['name' => 'Nico'], 0);`
+`$intId = $driverStorage->set(['name' => 'Nico']); // will override`
+Be careful using that feature.
