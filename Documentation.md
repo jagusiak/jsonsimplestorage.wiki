@@ -28,7 +28,7 @@ Install composer and run command:
 
 `php composer.phar install`
 
-Then, you can use following code to init project:
+Then, you can use following code to initialize project:
 
 `require __DIR__ . '/vendor/autoload.php';`
 
@@ -36,7 +36,7 @@ Then, you can use following code to init project:
 
 Then create storage using given code:
 
-`class TestStorage extends JSONSimpleStorage\JSONSimpleStorage {}`
+`class DriverStorage extends JSONSimpleStorage\JSONSimpleStorage {}`
 
 
 ### Store data
