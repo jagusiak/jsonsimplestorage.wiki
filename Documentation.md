@@ -13,5 +13,14 @@ We simply start by including JSONSimpleStorage in our project.
 In next step we crate class for out storage, ie: DriversStorage
 
 `class DriverStorage extends JSONSimpleStorage {`
-
 `}`
+
+If we want to define where files should be stored, we can add following constant:
+
+`class DriverStorage extends JSONSimpleStorage {`
+`    const STORE_DIR = '/tmp/json_storage/';`
+`}`
+
+**NOTE**: directory must end with '/'
+
+Data will be stored in file named DriverStorage.json in location we introduced in previous step. If we not set STORE_DIR, data will be stored in location of JSONStorage.php file. 
