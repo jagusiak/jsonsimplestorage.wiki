@@ -101,6 +101,28 @@ Let's assume that we have a simple relation in our data - drivers have cars, the
 
 `$carStorage ->set(['model' => 'Opel Astra'], 'astra');`
 
+## Creating relation
+
 We would like to set relation where driver have cars. It can be done in two ways using functions:
 * `hasOne($id, \JSONStorage $foreignStorage, $foreignId)` tells that data record identified by $id has exactly one record identified by $foreignId from storage foreignStorage - in our example, car would have one driver,
 *  `hasMany($id, \JSONStorage $foreignStorage, $foreignIds)` tells that data record identified by $id has many record identified by $foreignIds (array) from storage foreignStorage - in our example, driver would have many cars
+
+For our example we can define relations in two ways:
+
+1.
+ 
+`$driverStorage->hasMany('nico', $carStorage , ['bmw5', 'cayman']);`
+
+`$driverStorage->hasMany('roman', $carStorage , ['astra']);`
+
+2.
+
+`$carStorage->hasOne('bmw5', $driverStorage, 'nico');`
+
+`$carStorage->hasOne('cayman', $driverStorage, 'nico');`
+
+`$carStorage->hasOne('astra', $driverStorage, 'roman');`
+
+**NOTE:** No matter which approach will be used (1 or 2) - result will be the same.
+
+
