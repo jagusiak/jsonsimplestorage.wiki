@@ -147,3 +147,15 @@ _Example:_
 
 `$data = $driverStorage->getById('bmw5', true); // $data = ['model' => 'BMW i5', 'name' => 'Nico']`
 
+## Delete data in relations
+
+Let's go back to method:
+
+`delete($id, $cascade = false)`
+
+Setting second argument as a true, will trigger cascade delete of records. If record has relation  hasMany, all related records will be deleted.
+
+_Example:_
+
+`$driverStorage->delete('nico', true); // will remove 'bmw' and 'cayman' records from $carStorage`
+`$carStorage->delete('bmw', true); // will not remove 'nico' records from $driverStorage
