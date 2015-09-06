@@ -48,6 +48,21 @@ To store data on disk, there is a need to invoke save on JSONSimpleStorage objec
 ### Load data
 
 Data is loaded automatically when object is created (first getInstance invokation). To get data you may use:
-* getIds() - it returns all ids which are stored (for our first example, it would be single element array ['nico'])
-* getAll() - it returns associative array of data in format: id => data (for our first example, it would be single element array ['nico' => ['name' => 'Nico']])
-* getById($id, $cascade = false) - it returns single element by $id. Usage of second argument will explained in further part.
+* `getIds()` - it returns all ids which are stored (for our first example, it would be single element array ['nico'])
+* `getAll()` - it returns associative array of data in format: id => data (for our first example, it would be single element array ['nico' => ['name' => 'Nico']])
+* `getById($id, $cascade = false)` - it returns single element by $id. Usage of second argument will explained in further part,
+* `getAllWhichHasOne($foreignId, \JSONStorage $object, $cascade = false)` - it returns specific data records - it will be explained if further part.
+
+Examples:
+
+`$driverStorage->set(['name' => 'Nico'], 'nico');`
+
+`$driverStorage->set(['name' => 'Roman', 'owner' => true], 'roman');`
+
+`$ids = $driverStorage->getIds(); // $ids = ['nico', 'roman']`
+
+`$drivers = $driverStorage->getAll(); // $drivers = ['nico' => ['name' => 'Nico'], 'roman' => ['name' => 'Roman', 'owner' => true]]`
+
+`$driver = $driverStorage->getById('roman'); // $driver =['name' => 'Roman', 'owner' => true]`
+
+
