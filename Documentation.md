@@ -44,3 +44,10 @@ Be careful using that feature.
 
 To store data on disk, there is a need to invoke save on JSONSimpleStorage object:
 `$driverStorage->save();`
+
+### Load data
+
+Data is loaded automatically when object is created (first getInstance invokation). To get data you may use:
+* getIds() - it returns all ids which are stored (for our first example, it would be single element array ['nico'])
+* getAll() - it returns associative array of data in format: id => data (for our first example, it would be single element array ['nico' => ['name' => 'Nico']])
+* getById($id, $cascade = false) - it returns single element by $id. Usage of second argument will explained in further part.
