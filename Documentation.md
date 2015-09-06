@@ -53,7 +53,7 @@ Data is loaded automatically when object is created (first getInstance invokatio
 * `getById($id, $cascade = false)` - it returns single element by $id. Usage of second argument will explained in further part,
 * `getAllWhichHasOne($foreignId, \JSONStorage $object, $cascade = false)` - it returns specific data records - it will be explained if further part.
 
-Examples:
+_Examples:_
 
 `$driverStorage->set(['name' => 'Nico'], 'nico');`
 
@@ -69,9 +69,11 @@ Examples:
 
 To delete data please use:
 
-`delete($id, $cascade = false)` where $id identifies record to delete, $cascade will be explained in further part
+`delete($id, $cascade = false)` 
 
-Example:
+where $id identifies record to delete, $cascade will be explained in further part
+
+_Example:_
 
 `$driverStorage->delete('roman');
  
